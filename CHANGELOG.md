@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.6
+
+2026-12-26
+
+- Include tested browser bundles in published packages.
+- Document installation, styling, and the release process.
+- Declare Node.js and markdown-it compatibility.
+
 ## 1.9.5
 
 2026-01-01

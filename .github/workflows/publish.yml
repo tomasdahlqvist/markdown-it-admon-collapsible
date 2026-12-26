@@ -22,11 +22,20 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org/'
 
+      - name: Check tag matches package version
+        run: node -e 'if (process.env.GITHUB_REF_NAME !== `v${require("./package.json").version}`) { console.error("Tag does not match package version"); process.exit(1) }'
+
       - name: Install dependencies
         run: npm ci
 
       - name: Run tests
         run: npm test
+
+      - name: Build browser bundles
+        run: npm run build
+
+      - name: Test browser bundles
+        run: npm run test:browser
 
       - name: Publish to npm
         env:

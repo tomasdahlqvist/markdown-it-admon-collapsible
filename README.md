@@ -15,13 +15,13 @@ Examples:
 
 ```markdown
 !!! note
-  This is an admonition
+    This is an admonition
 
 ??? warning "Collapsible Warning"
-  This block can be expanded/collapsed
+    This block can be expanded/collapsed
 
 ???+ info "Expanded Info"
-  This block starts expanded
+    This block starts expanded
 ```
 
 Markdown syntax is inspired by [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/reference/admonitions/) and supports both admonition blocks (!!!) and collapsible blocks (???).
@@ -48,17 +48,29 @@ A styles file does support the following admonition types: Credits go to [vscode
 
 ## Installation
 
-node.js:
+Install the plugin and its peer dependency, markdown-it. Node.js 20.9.0 or later
+and markdown-it 14 are supported:
 
 ```bash
-npm install markdown-it-admon-collapsible --save
+npm install markdown-it@^14 markdown-it-admon-collapsible
 ```
+
+The plugin generates HTML but does not automatically load its styles. Include
+`node_modules/markdown-it-admon-collapsible/styles/admonition.css` in your page
+or import it using your application's bundler.
+
+The package also provides browser bundles at
+`dist/markdown-it-admon-collapsible.js` and
+`dist/markdown-it-admon-collapsible.min.js`. Load markdown-it first, then a
+bundle; the plugin is available as `window.markdownitAdmonCollapsible`.
 
 ## API
 
 ```js
 const md = require('markdown-it')()
-             .use(require('markdown-it-admon-collapsible') [, options]);
+  .use(require('markdown-it-admon-collapsible'))
+
+console.log(md.render('!!! note\n    Hello!'))
 ```
 
 Plugin Options
@@ -80,6 +92,23 @@ md.use(admonitionPlugin, {
 });
 ```
 
+## Releasing
+
+The [publish workflow](https://github.com/tomasdahlqvist/markdown-it-admon-collapsible/blob/main/.github/workflows/publish.yml) publishes to npm using
+trusted publishing when a version tag is pushed. For a release, update the
+changelog, commit the changes, and run:
+
+```bash
+npm version patch
+git push origin main --follow-tags
+```
+
+Use `npm version minor` or `npm version major` instead when appropriate. The
+workflow checks that the tag matches the package version, runs the tests, and
+builds and tests the browser bundles before publishing. Ensure npm's trusted
+publisher is configured for this repository and workflow. For a local package
+preview, run `npm run build` before `npm pack --dry-run`.
+
 ## License
 
 [MIT](./LICENSE)
@@ -88,5 +117,7 @@ md.use(admonitionPlugin, {
 
 - [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/reference/admonitions/)
 - [vscode-markdown-extended][vscode-markdown-extended]
-- [rST]: https://docutils.sourceforge.io/docs/ref/rst/directives.html#specific-admonitions
-- [vscode-markdown-extended]: https://github.com/qjebbs/vscode-markdown-extended
+- [rST][]
+
+[rST]: https://docutils.sourceforge.io/docs/ref/rst/directives.html#specific-admonitions
+[vscode-markdown-extended]: https://github.com/qjebbs/vscode-markdown-extended

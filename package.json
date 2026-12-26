@@ -1,6 +1,6 @@
 {
   "name": "markdown-it-admon-collapsible",
-  "version": "1.9.4",
+  "version": "1.9.6",
   "description": "Plugin to create admonitions for markdown-it markdown parser",
   "keywords": [
     "admonition",
@@ -22,6 +22,9 @@
     "tomasdahlqvist"
   ],
   "main": "index.js",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "directories": {
     "doc": "docs",
     "example": "example",
@@ -39,7 +42,11 @@
     "coverage": "npm run test && c8 report --reporter html",
     "lint": "eslint --fix . && markdownlint-cli2 **/*.md",
     "test": "c8 mocha",
-    "build": "mkdir -p dist && node_modules/.bin/browserify ./ -s markdownitAdmonCollapsible > dist/markdown-it-admon-collapsible.js && terser dist/markdown-it-admon-collapsible.js -c -m > dist/markdown-it-admon-collapsible.min.js"
+    "test:browser": "mocha test-browser/*.js",
+    "build": "node -e \"require('fs').mkdirSync('dist', { recursive: true })\" && browserify ./ -s markdownitAdmonCollapsible -o dist/markdown-it-admon-collapsible.js && terser dist/markdown-it-admon-collapsible.js -c -m -o dist/markdown-it-admon-collapsible.min.js"
+  },
+  "peerDependencies": {
+    "markdown-it": "^14.0.0"
   },
   "devDependencies": {
     "browserify": "^17.0.0",

@@ -29,14 +29,25 @@ jobs:
         files: '*.md'
 
   run-tests:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: '20'
+          - os: ubuntu-latest
+            node: '22'
+          - os: ubuntu-latest
+            node: '24'
+          - os: windows-latest
+            node: '22'
+    runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
       with:
-        node-version: current
+        node-version: ${{ matrix.node }}
     - run: npm ci
     - run: npm run build
+    - run: npm run test:browser
     - run: npm run lint
     - run: npm test
-    - run: npm run coverage
