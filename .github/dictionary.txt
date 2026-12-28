@@ -13,3 +13,7 @@ rST
 vscode-markdown-extended
 renderer
 Changelog
+bundler
+changelog
+customizable
+npm

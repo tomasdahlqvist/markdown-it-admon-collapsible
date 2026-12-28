@@ -49,10 +49,11 @@ A styles file does support the following admonition types: Credits go to [vscode
 ## Installation
 
 Install the plugin and its peer dependency, markdown-it. Node.js 20.9.0 or later
-and markdown-it 14 are supported:
+and markdown-it 14 are supported. Use markdown-it 14.4.0 or later within version
+14 to include security fixes:
 
 ```bash
-npm install markdown-it@^14 markdown-it-admon-collapsible
+npm install markdown-it@^14.4.0 markdown-it-admon-collapsible
 ```
 
 The plugin generates HTML but does not automatically load its styles. Include
@@ -105,8 +106,8 @@ git push origin main --follow-tags
 
 Use `npm version minor` or `npm version major` instead when appropriate. The
 workflow checks that the tag matches the package version, runs the tests, and
-builds and tests the browser bundles before publishing. Ensure npm's trusted
-publisher is configured for this repository and workflow. For a local package
+builds and tests the browser bundles before publishing. Ensure the trusted
+publisher on npm is configured for this repository and workflow. For a local package
 preview, run `npm run build` before `npm pack --dry-run`.
 
 ## License
@@ -119,5 +120,5 @@ preview, run `npm run build` before `npm pack --dry-run`.
 - [vscode-markdown-extended][vscode-markdown-extended]
 - [rST][]
 
-[rST]: https://docutils.sourceforge.io/docs/ref/rst/directives.html#specific-admonitions
+[rST]: https://www.docutils.org/docs/ref/rst/directives.html#specific-admonitions
 [vscode-markdown-extended]: https://github.com/qjebbs/vscode-markdown-extended

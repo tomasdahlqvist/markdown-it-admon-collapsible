@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Update development dependencies to address npm audit findings.
+
 ## 1.9.6
 
 2026-12-26
