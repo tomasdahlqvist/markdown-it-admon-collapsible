@@ -12,17 +12,17 @@ jobs:
   check-links:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: JustinBeckwith/linkinator-action@v1.11.0
+    - uses: actions/checkout@v7
+    - uses: JustinBeckwith/linkinator-action@v2.5.0
       with:
         paths: '*.md'
         concurrency: 1
-        retry: 3
+        retry: true
 
   check-spelling:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: tbroadley/spellchecker-cli-action@v1
       with:
         dictionaries: '.github/dictionary.txt'
@@ -42,8 +42,8 @@ jobs:
             node: '22'
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node }}
     - run: npm ci
